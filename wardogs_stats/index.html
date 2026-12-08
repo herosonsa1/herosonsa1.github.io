@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>워독스 전적 검색 개인정보처리방침</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --surface: #ffffff; --border: rgba(20,22,26,0.1);
+    --text: #14161a; --sub: #515661; --muted: #7b808c; --accent: #c94e12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 16px 64px; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.7; word-break: keep-all;
+  }
+  main {
+    max-width: 760px; margin: 0 auto; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px;
+  }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  h2 { margin: 28px 0 10px; font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  p, li { color: var(--sub); font-size: 14px; }
+  ul { padding-left: 20px; }
+  a { color: var(--accent); text-decoration: none; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>워독스 전적 검색 개인정보처리방침</h1>
+  <div class="meta">시행일: 2026년 12월 7일 · 운영자: 짤딸마크 · 패키지명: com.jjalddalmark.wardogsstats</div>
+
+  <p>짤딸마크(이하 '운영자')는 「워독스 전적 검색」 안드로이드 모바일 앱(이하 '서비스')을 이용하는 사용자의 개인정보를 소중히 보호하며 관련 법령을 준수합니다.</p>
+
+  <h2>1. 수집하는 개인정보 항목 및 스팀 OpenID 자동 연결 안내</h2>
+  <p>본 서비스는 자체 회원가입을 요구하지 않으며 이름·전화번호·비밀번호·주소·위치정보·연락처 등 사용자를 직접 식별할 수 있는 민감 개인정보를 운영자 서버로 수집하거나 전송하지 않습니다.</p>
+  <ul>
+    <li>앱 내 원탭 스팀 자동 연결 기능은 Valve 공식 <code>steamcommunity.com</code> OpenID 인증 화면에서 직접 진행되며, 사용자의 스팀 비밀번호와 Steam Guard 인증 코드는 본 앱이나 운영자 서버로 전달되지 않습니다.</li>
+    <li>조회·연결된 공개 <code>SteamID64</code>, 계정 별칭, 성장 비교 스냅샷, 선택적 스팀 API 키, 테마 및 홈 화면 위젯 설정은 사용자 기기 내부 저장소(DataStore / SharedPreferences)에만 보관됩니다.</li>
+    <li>전적·병과 기록·업적·랭킹 조회 시 사용자 기기에서 직접 Steam 공개 엔드포인트(<code>steamcommunity.com</code>, <code>api.steampowered.com</code>) 및 WARDOGS Tracker 공개 API(<code>wardogstracker.gg</code>)로 HTTPS 읽기 요청을 수행하며 별도 운영자 서버를 거치지 않습니다.</li>
+    <li>광고 포함 정식판(<code>ads</code>)은 무료 서비스 운영을 위해 Google AdMob SDK(Google LLC)가 광고 송출 및 부정 클릭 방지 목적의 광고 식별자(<code>AD_ID</code>) 및 광고 노출·상호작용 정보를 HTTPS 암호화 통신으로 처리하며, 무광고판(<code>noads</code>)은 광고 SDK와 <code>AD_ID</code> 권한을 전혀 포함하지 않습니다.</li>
+  </ul>
+
+  <h2>2. 개인정보의 보유 및 파기</h2>
+  <p>운영자는 별도 서버에 사용자 데이터를 저장하지 않습니다. 기기 내부에 저장된 계정 목록과 스냅샷은 사용자가 앱 내 계정 삭제 기능을 실행하거나 앱을 삭제하는 즉시 기기에서 영구 파기됩니다.</p>
+
+  <h2>3. 제3자 제공 및 처리 위탁</h2>
+  <p>운영자는 사용자의 개인정보를 제3자에게 제공하거나 외부에 위탁하지 않습니다.</p>
+
+  <h2>4. 이용자의 권리 및 아동 보호</h2>
+  <p>사용자는 언제든지 앱 내에서 등록 계정을 삭제하거나 기기 설정에서 광고 ID를 재설정할 수 있으며, 본 서비스는 만 13세 미만 아동의 개인정보를 수집하지 않습니다.</p>
+
+  <h2>5. 개인정보 보호책임자 및 문의처</h2>
+  <ul>
+    <li>운영자: 짤딸마크</li>
+    <li>이메일: <a href="mailto:devconsole0121@gmail.com">devconsole0121@gmail.com</a></li>
+  </ul>
+
+  <footer>
+    Copyright &copy; 2026 짤딸마크. All rights reserved.
+  </footer>
+</main>
+</body>
+</html>
