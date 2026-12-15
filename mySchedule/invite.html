@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리아이스케쥴 — 가족 보호자 초대 자동 연동</title>
+  <style>
+    :root {
+      --bg: #f7f9fa;
+      --card: #ffffff;
+      --raised: #f2f4f6;
+      --border: #eaedef;
+      --text-primary: #2f3438;
+      --text-secondary: #656e75;
+      --text-muted: #828c94;
+      --accent: #35c5f0;
+      --accent-dark: #009ceb;
+      --accent-soft: #effbff;
+      --on-accent: #ffffff;
+      --positive: #27b98a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121518;
+        --card: #1b1f24;
+        --raised: #252b32;
+        --border: #2e353d;
+        --text-primary: #f3f6f8;
+        --text-secondary: #b1bcc4;
+        --text-muted: #7e8994;
+        --accent: #4dd0f6;
+        --accent-dark: #6fddfc;
+        --accent-soft: #143440;
+        --on-accent: #081d26;
+        --positive: #35cfa0;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+      padding: 28px 16px;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .lead {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .steps {
+      background: var(--raised);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .steps strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .status {
+      font-size: 13px;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    footer a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>우리아이스케쥴 가족 보호자 초대</span>
+    </div>
+
+    <div>
+      <h1 id="inviteHeading">가족 보호자 초대 자동 연동</h1>
+      <p class="lead" id="inviteLead">
+        초대 메시지에 담긴 아이 일정·비상연락망·위치 기기 설정을 별도 서버 없이 안전하게 연동합니다.
+      </p>
+    </div>
+
+    <div class="notice" id="tokenNotice">
+      아이 이름과 생년월일로 암호화된 초대 데이터입니다. 외부 서버로 전송되지 않으며 앱에서 보호자 확인을 마쳐야만 복호화됩니다.
+    </div>
+
+    <div class="steps">
+      <div><strong>1. 앱이 이미 설치된 경우</strong> — 아래 [우리아이스케쥴 앱으로 열기]를 누르면 보호자 확인 화면이 바로 열립니다.</div>
+      <div><strong>2. 앱을 처음 설치하는 경우</strong> — 먼저 [초대 코드 복사]를 누른 뒤 Google Play에서 앱을 설치해 실행하면 복사된 초대가 자동으로 감지됩니다.</div>
+      <div><strong>3. 보호자 확인 완료</strong> — 아이와의 관계, 아이 이름, 생년월일을 입력하면 별도 조작 없이 모든 일정이 자동 설정됩니다.</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="openAppBtn" href="https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule">
+        우리아이스케쥴 앱으로 열기
+      </a>
+      <button class="btn btn-secondary" id="copyCodeBtn" type="button">
+        초대 코드 복사 (설치 후 자동 연동)
+      </button>
+      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule">
+        Google Play에서 앱 설치
+      </a>
+    </div>
+
+    <div class="status" id="statusMsg"></div>
+
+    <footer>
+      <div>문의: <a href="mailto:devconsole0121@gmail.com">devconsole0121@gmail.com</a> · <a href="https://herosonsa1.github.io/mySchedule/">개인정보처리방침</a></div>
+      <div>Copyright &copy; 2026 짤딸마크. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var playStoreUrl = "https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule";
+      var raw = ((window.location.hash || "") + " " + (window.location.search || "")).replace(/MSINV1%2E/gi, "MSINV1.");
+      var m = raw.match(/MSINV1\.[A-Za-z0-9_-]{40,28000}/);
+      var token = m ? m[0] : "";
+      var headingEl = document.getElementById("inviteHeading");
+      var leadEl = document.getElementById("inviteLead");
+      var openBtn = document.getElementById("openAppBtn");
+      var copyBtn = document.getElementById("copyCodeBtn");
+      var statusEl = document.getElementById("statusMsg");
+      var noticeEl = document.getElementById("tokenNotice");
+
+      function decodeSafeEnvelope(tok) {
+        try {
+          var b64 = tok.slice(7).replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4 !== 0) b64 += "=";
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var jsonStr = new TextDecoder("utf-8").decode(bytes);
+          return JSON.parse(jsonStr);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (token) {
+        var env = decodeSafeEnvelope(token);
+        if (env && env.v === 1) {
+          var inviter = (typeof env.ir === "string" && env.ir.trim()) ? env.ir.trim() : "보호자";
+          var childCount = (typeof env.cc === "number" && env.cc > 0) ? Math.floor(env.cc) : 1;
+          headingEl.textContent = inviter + " 보호자의 가족 초대";
+          leadEl.textContent = "아이 " + childCount + "명의 일정·비상연락망·위치 기기 설정을 별도 서버 없이 안전하게 연동합니다.";
+        }
+        var intentUrl = "intent://invite?msinv=" + encodeURIComponent(token) +
+          "#Intent;scheme=myschedule;package=com.jjalddalmark.myschedule;S.browser_fallback_url=" +
+          encodeURIComponent(playStoreUrl) + ";end";
+        openBtn.href = intentUrl;
+      } else {
+        noticeEl.textContent = "초대 링크에서 암호화 코드를 찾지 못했습니다. 전달받은 초대 메시지 전체를 복사해 우리아이스케쥴 앱에서 붙여넣어 주세요.";
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var textToCopy = token ? window.location.href : "";
+        if (!textToCopy) {
+          statusEl.textContent = "복사할 초대 코드가 링크에 포함되어 있지 않습니다.";
+          return;
+        }
+        var doneMsg = "초대 코드가 복사되었습니다. 앱을 설치하고 열면 자동으로 연동 화면이 열립니다.";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(function () {
+            statusEl.textContent = doneMsg;
+          }).catch(function () {
+            statusEl.textContent = fallbackCopyText(textToCopy)
+              ? doneMsg
+              : "브라우저 주소창의 전체 주소를 복사한 뒤 앱을 열어 주세요.";
+          });
+        } else {
+          statusEl.textContent = fallbackCopyText(textToCopy)
+            ? doneMsg
+            : "브라우저 주소창의 전체 주소를 복사한 뒤 앱을 열어 주세요.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
