@@ -160,30 +160,30 @@
     <div>
       <h1 id="inviteHeading">가족 보호자 초대 자동 연동</h1>
       <p class="lead" id="inviteLead">
-        초대 메시지에 담긴 아이 일정·비상연락망·위치 기기 설정을 별도 서버 없이 안전하게 연동합니다.
+        초대 메시지에 담긴 아이 일정·비상연락망·위치 기기·교육비·이동 동선 및 설정값을 별도 서버 없이 안전하게 적재합니다.
       </p>
     </div>
 
     <div class="notice" id="tokenNotice">
-      아이 이름과 생년월일로 암호화된 초대 데이터입니다. 외부 서버로 전송되지 않으며 앱에서 보호자 확인을 마쳐야만 복호화됩니다.
+      아이 이름과 생년월일로 종단간 암호화된 초대 데이터입니다. 외부 서버로 전송되지 않으며 앱에서 보호자 확인을 마치면 모든 설정과 데이터가 자동 적재됩니다.
     </div>
 
     <div class="steps">
-      <div><strong>1. 앱이 이미 설치된 경우</strong> — 아래 [우리아이스케쥴 앱으로 열기]를 누르면 보호자 확인 화면이 바로 열립니다.</div>
-      <div><strong>2. 앱을 처음 설치하는 경우</strong> — 먼저 [초대 코드 복사]를 누른 뒤 Google Play에서 앱을 설치해 실행하면 복사된 초대가 자동으로 감지됩니다.</div>
-      <div><strong>3. 보호자 확인 완료</strong> — 아이와의 관계, 아이 이름, 생년월일을 입력하면 별도 조작 없이 모든 일정이 자동 설정됩니다.</div>
+      <div><strong>1. 앱이 이미 설치된 경우</strong> — [우리아이스케쥴 앱으로 열기]를 누르면 보호자 확인 화면이 바로 열립니다.</div>
+      <div><strong>2. 앱을 처음 설치하는 경우</strong> — [Google Play에서 앱 설치]를 누르면 초대 코드가 자동으로 복사된 뒤 설치 페이지로 이동합니다. 설치 후 앱을 켜면 복사된 초대가 자동 감지됩니다.</div>
+      <div><strong>3. 보호자 확인 · 데이터 적재</strong> — 아이와의 관계, 아이 이름, 생년월일을 입력하면 별도 조작 없이 시간표·연락망·위치 기기·설정값이 자동 연동됩니다.</div>
     </div>
 
     <div class="actions">
       <a class="btn btn-primary" id="openAppBtn" href="https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule">
         우리아이스케쥴 앱으로 열기
       </a>
-      <button class="btn btn-secondary" id="copyCodeBtn" type="button">
-        초대 코드 복사 (설치 후 자동 연동)
-      </button>
-      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule">
-        Google Play에서 앱 설치
+      <a class="btn btn-secondary" id="installAppBtn" href="https://play.google.com/store/apps/details?id=com.jjalddalmark.myschedule">
+        Google Play에서 앱 설치 (초대 자동 복사)
       </a>
+      <button class="btn btn-secondary" id="copyCodeBtn" type="button">
+        초대 코드 수동 복사
+      </button>
     </div>
 
     <div class="status" id="statusMsg"></div>
@@ -203,6 +203,7 @@
       var headingEl = document.getElementById("inviteHeading");
       var leadEl = document.getElementById("inviteLead");
       var openBtn = document.getElementById("openAppBtn");
+      var installBtn = document.getElementById("installAppBtn");
       var copyBtn = document.getElementById("copyCodeBtn");
       var statusEl = document.getElementById("statusMsg");
       var noticeEl = document.getElementById("tokenNotice");
@@ -239,42 +240,68 @@
         }
       }
 
+      function copyInviteSilently(onDone) {
+        if (!token) {
+          if (onDone) onDone(false);
+          return;
+        }
+        try {
+          window.localStorage.setItem("myschedule_last_invite_token", token);
+        } catch (e) {}
+        var payload = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(function () {
+            if (onDone) onDone(true);
+          }).catch(function () {
+            var ok = fallbackCopyText(payload);
+            if (onDone) onDone(ok);
+          });
+        } else {
+          var ok = fallbackCopyText(payload);
+          if (onDone) onDone(ok);
+        }
+      }
+
       if (token) {
         var env = decodeSafeEnvelope(token);
         if (env && env.v === 1) {
           var inviter = (typeof env.ir === "string" && env.ir.trim()) ? env.ir.trim() : "보호자";
           var childCount = (typeof env.cc === "number" && env.cc > 0) ? Math.floor(env.cc) : 1;
           headingEl.textContent = inviter + " 보호자의 가족 초대";
-          leadEl.textContent = "아이 " + childCount + "명의 일정·비상연락망·위치 기기 설정을 별도 서버 없이 안전하게 연동합니다.";
+          leadEl.textContent = "아이 " + childCount + "명의 시간표·비상연락망·위치 기기·교육비·동선 및 설정값을 별도 서버 없이 자동 적재합니다.";
         }
         var intentUrl = "intent://invite?msinv=" + encodeURIComponent(token) +
           "#Intent;scheme=myschedule;package=com.jjalddalmark.myschedule;S.browser_fallback_url=" +
           encodeURIComponent(playStoreUrl) + ";end";
         openBtn.href = intentUrl;
+
+        openBtn.addEventListener("click", function () {
+          copyInviteSilently(function () {});
+        });
+
+        installBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          copyInviteSilently(function (ok) {
+            statusEl.textContent = ok
+              ? "초대 코드가 자동 복사되었습니다. 설치 완료 후 앱을 실행하면 자동으로 연동됩니다."
+              : "Google Play 설치 페이지로 이동합니다. 설치 후 초대 링크를 다시 눌러 주세요.";
+            window.location.href = playStoreUrl;
+          });
+        });
       } else {
         noticeEl.textContent = "초대 링크에서 암호화 코드를 찾지 못했습니다. 전달받은 초대 메시지 전체를 복사해 우리아이스케쥴 앱에서 붙여넣어 주세요.";
       }
 
       copyBtn.addEventListener("click", function () {
-        var textToCopy = token ? window.location.href : "";
-        if (!textToCopy) {
+        if (!token) {
           statusEl.textContent = "복사할 초대 코드가 링크에 포함되어 있지 않습니다.";
           return;
         }
-        var doneMsg = "초대 코드가 복사되었습니다. 앱을 설치하고 열면 자동으로 연동 화면이 열립니다.";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).then(function () {
-            statusEl.textContent = doneMsg;
-          }).catch(function () {
-            statusEl.textContent = fallbackCopyText(textToCopy)
-              ? doneMsg
-              : "브라우저 주소창의 전체 주소를 복사한 뒤 앱을 열어 주세요.";
-          });
-        } else {
-          statusEl.textContent = fallbackCopyText(textToCopy)
-            ? doneMsg
+        copyInviteSilently(function (ok) {
+          statusEl.textContent = ok
+            ? "초대 코드가 복사되었습니다. 앱을 설치하고 열면 자동으로 연동 화면이 열립니다."
             : "브라우저 주소창의 전체 주소를 복사한 뒤 앱을 열어 주세요.";
-        }
+        });
       });
     })();
   </script>

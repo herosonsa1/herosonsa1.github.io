@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jjalddalmark.myschedule",
+      "sha256_cert_fingerprints": [
+        "52:CC:9B:1B:75:2A:3D:01:E4:59:4F:46:22:F8:21:E1:00:E9:A9:A9:B0:34:23:5C:66:C2:7D:28:3C:5B:E7:F4"
+      ]
+    }
+  }
+]
