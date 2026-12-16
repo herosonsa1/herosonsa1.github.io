@@ -74,17 +74,17 @@
     <header>
       <span class="badge">Privacy Policy · On-Device Lifelog</span>
       <h1>나의일상다이어리 개인정보처리방침</h1>
-      <div class="meta">시행일자: 2026년 11월 16일 · 패키지명: <code>com.autologue.app</code> · 개발자: 짤딸마크</div>
+      <div class="meta">시행일자: 2026년 12월 16일 · 패키지명: <code>com.autologue.app</code> · 개발자: 짤딸마크</div>
     </header>
     <div class="lead">
-      나의일상다이어리(이하 "본 앱")는 별도의 회원가입이나 자체 수집 서버 없이 이용자의 스마트폰 내부 데이터베이스(Android Room DB)에서만 하루 이동 동선, 카드·계좌 소비 내역, 온라인 쇼핑 주문 품목, 차량 운행 기록을 자동 정리하는 <strong>온디바이스(On-Device) 라이프로그·가계부·차계부 앱</strong>입니다. 단말기에서 처리되는 문자, 알림, 정밀 GPS 위치, 사진, 쇼핑 주문 정보는 개발자 서버나 제3자에게 전송되지 않습니다.
+      나의일상다이어리(이하 "본 앱")는 별도의 회원가입이나 자체 수집 서버 없이 이용자의 스마트폰 내부 데이터베이스(Android Room DB)에서만 하루 이동 동선, 카드·계좌 소비 내역, 온라인 쇼핑 주문 품목, 차량 운행 기록을 자동 정리하는 <strong>온디바이스(On-Device) 라이프로그·가계부·차계부 앱</strong>입니다. 단말기에서 처리되는 알림, 정밀 GPS 위치, 사진, 쇼핑 주문 정보는 개발자 서버나 제3자에게 전송되지 않습니다.
     </div>
     <section>
       <h2>1. 단말기 내에서 접근하는 정보 항목 및 이용 목적</h2>
       <p>본 앱은 이용자가 앱 내 사전 고지(Prominent Disclosure)를 확인하고 직접 허용한 권한 범위 내에서만 다음 기능을 기기 내부에서 수행합니다.</p>
       <ul>
         <li><strong>위치 정보(포그라운드 및 백그라운드, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_BACKGROUND_LOCATION</code>):</strong> 차량 블루투스 연결 시 이용자가 매번 앱을 열지 않아도 승차부터 하차까지의 출퇴근·일반 주행 경로, 방문 거점, 운행 소요시간을 스마트 차계부와 하루 이동 지도에 자동 기록하기 위해 사용합니다. 최근접 건물·정류장 명칭 조회 시 개인 식별 정보 없이 위·경도 좌표만 지오코딩 조회에 일시 활용합니다.</li>
-        <li><strong>문자 메시지 및 알림 접근(<code>READ_SMS</code>, <code>RECEIVE_SMS</code>, <code>RECEIVE_MMS</code>, <code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> 카드 결제 승인 문자, 입출금 안내 문자, 간편결제 푸시 알림을 단말기 내부에서 분석하여 자동 가계부(내 소비) 내역을 생성하기 위해 사용하며 원문이나 금융 정보를 외부로 전송하지 않습니다.</li>
+        <li><strong>알림 접근(<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> 이용자가 시스템 알림 접근 권한을 직접 허용한 경우에 한해 카드·은행·간편결제 푸시 알림을 단말기 내부에서 분석하여 자동 가계부(내 소비) 내역을 생성하며, SMS/MMS 직접 읽기 권한을 요청하지 않고 원문이나 금융 정보를 외부로 전송하지 않습니다.</li>
         <li><strong>사진 및 미디어 위치 메타데이터(<code>READ_MEDIA_IMAGES</code>, <code>ACCESS_MEDIA_LOCATION</code>):</strong> 갤러리 사진의 촬영 시각과 EXIF 위치 좌표를 읽어 일자별 방문 거점 타임라인을 구성하는 용도로만 사용합니다.</li>
         <li><strong>블루투스 및 포그라운드 서비스(<code>BLUETOOTH_CONNECT</code>, <code>FOREGROUND_SERVICE_LOCATION</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>):</strong> 등록 차량의 블루투스 연결·해제를 감지해 자동 주행 기록을 시작·종료하고 대량 데이터 동기화 진행 상태를 상단 알림으로 투명하게 표시합니다.</li>
       </ul>
@@ -119,7 +119,7 @@
     </section>
     <section>
       <h2>4. 이용자의 권리 및 접근 권한 철회 방법</h2>
-      <p>이용자는 언제든지 스마트폰의 <strong>설정 &rarr; 애플리케이션 &rarr; 나의일상다이어리 &rarr; 권한</strong> 메뉴(알림 접근은 특별 앱 액세스 메뉴)에서 위치, 문자, 사진, 블루투스, 알림 권한을 개별적으로 허용하거나 즉시 철회할 수 있습니다. 권한을 허용하지 않더라도 수동 기록 및 조회 기능을 이용할 수 있습니다.</p>
+      <p>이용자는 언제든지 스마트폰의 <strong>설정 &rarr; 애플리케이션 &rarr; 나의일상다이어리 &rarr; 권한</strong> 메뉴(알림 접근은 특별 앱 액세스 메뉴)에서 위치, 사진, 블루투스, 알림 권한을 개별적으로 허용하거나 즉시 철회할 수 있습니다. 권한을 허용하지 않더라도 수동 기록 및 조회 기능을 이용할 수 있습니다.</p>
     </section>
     <section>
       <h2>5. 개인정보 보호책임자 및 문의처</h2>
