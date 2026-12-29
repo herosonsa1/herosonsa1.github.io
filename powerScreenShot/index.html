@@ -112,7 +112,7 @@
       <h2>2. 앱 권한 사용 목적</h2>
       <ol>
         <li><strong>화면 투영 포그라운드 서비스 (FOREGROUND_SERVICE_MEDIA_PROJECTION)</strong>: 사용자가 OS 화면 공유 동의 팝업에서 직접 허용한 경우에만 현재 디스플레이를 캡처하기 위해 사용합니다. 작동 중에는 상단 알림바에 상태가 표시되며 언제든 즉시 중지할 수 있습니다.</li>
-        <li><strong>접근성 서비스 (BIND_ACCESSIBILITY_SERVICE · 선택 권한)</strong>: Android 11(API 30) 이상에서 사용자가 직접 활성화한 경우에 한해, 물리 버튼 조합 없이 원터치로 화면을 캡처하기 위해 안드로이드 공식 <code>takeScreenshot()</code> API만 호출합니다. 화면 텍스트, 비밀번호, 키 입력, UI 노드는 일절 읽거나 수집·전송하지 않습니다.</li>
+        <li><strong>접근성 서비스 (BIND_ACCESSIBILITY_SERVICE · 선택 권한)</strong>: 사용자가 직접 활성화한 경우에 한해, 전원+볼륨업 단축키 감지와 원터치 화면 캡처(안드로이드 공식 <code>takeScreenshot()</code> API)에만 사용합니다. 화면 텍스트, 비밀번호, 입력 정보, UI 노드는 일절 읽거나 수집·전송하지 않습니다.</li>
         <li><strong>다른 앱 위에 표시 (SYSTEM_ALERT_WINDOW · 선택 권한)</strong>: 다른 앱 사용 중 원탭 캡처용 플로팅 셔터 버튼과 짧은 셔터 플래시 효과를 표시하기 위해 사용합니다.</li>
         <li><strong>알림 (POST_NOTIFICATIONS · 선택 권한)</strong>: 상단 알림바 퀵 캡처 컨트롤러와 저장 완료 미리보기·공유 알림 표시에 사용합니다.</li>
         <li><strong>진동 (VIBRATE)</strong>: 캡처 완료 시 짧은 촉각 피드백을 제공하는 데 사용합니다.</li>
