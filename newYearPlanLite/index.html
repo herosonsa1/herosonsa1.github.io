@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신년계획캘린더 Lite 개인정보처리방침</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --ink: #1a212c;
+      --muted: #5a6575;
+      --accent: #c85a32;
+      --border: #e3dacb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.72;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: var(--ink);
+    }
+    .meta {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { font-size: 15px; color: var(--ink); }
+    ul { padding-left: 20px; }
+    .box {
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>신년계획캘린더 Lite 개인정보처리방침</h1>
+    <p class="meta">운영자: 짤딸마크 | 패키지명: com.jjalddalmark.newyearplanlite | 시행일: 2027년 1월 1일</p>
+
+    <div class="box">
+      신년계획캘린더 Lite(이하 "앱")는 별도 회원가입이나 외부 서버 전송 없이 사용자 기기 내부에서만 동작하는 오프라인 우선 일정·목표 관리 앱입니다.
+    </div>
+
+    <h2>1. 수집하는 정보와 저장 위치</h2>
+    <p>앱은 별도 서버에 사용자 개인정보를 전송하거나 보관하지 않습니다. 사용자가 입력한 닉네임, 성별·나이대·가구 형태(목표 추천용), 신년 목표, 캘린더 일정, 타임링 기록, 수면 기록, 야간 회고는 모두 사용자 기기 내부의 로컬 저장소(SQLite/SharedPreferences)에만 보관합니다.</p>
+
+    <h2>2. 권한 사용 목적</h2>
+    <ul>
+      <li><strong>알림(POST_NOTIFICATIONS)</strong>: 사용자가 직접 설정한 진척 지연 점검 알림, 모닝 브리핑, 할 일 리마인드, 야간 1분 회고 알림 발송에만 사용합니다.</li>
+      <li><strong>부팅 완료 수신(RECEIVE_BOOT_COMPLETED)</strong>: 기기 재시작 후 사용자가 예약한 로컬 알림과 홈 화면 위젯 갱신 주기를 복구하는 데 사용합니다.</li>
+      <li><strong>인터넷·네트워크 상태(정식 광고 포함 배포판)</strong>: 추후 공식 Google AdMob 광고 ID가 연결된 배포판에서 광고를 표시하기 위한 목적에만 사용하며 무광고 배포판에는 광고 SDK를 포함하지 않습니다.</li>
+    </ul>
+
+    <h2>3. 제3자 제공 및 외부 SDK</h2>
+    <p>앱은 사용자의 일정·목표·메모·회고 데이터를 제3자에게 판매하거나 제공하지 않습니다. 정식 배포판에 추후 Google AdMob이 활성화되면 Google 개인정보처리방침에 따라 광고 제공과 성과 측정에 필요한 기기 광고 ID 및 진단 정보가 Google로 처리될 수 있습니다.</p>
+
+    <h2>4. 데이터 보관 기간과 삭제 방법</h2>
+    <p>모든 기록은 사용자가 직접 삭제하거나 앱을 기기에서 제거할 때까지 기기 내부에 영구 보관합니다. 안드로이드 설정의 앱 정보에서 저장공간 데이터를 삭제하거나 앱을 제거하면 기기에 저장된 모든 기록이 즉시 삭제됩니다. 앱 내부의 CSV/JSON/PDF 내보내기 기능을 이용해 사용자가 직접 백업할 수 있습니다.</p>
+
+    <h2>5. 아동의 개인정보 보호</h2>
+    <p>앱은 만 13세 미만 아동을 주 대상으로 설계되지 않았으며 별도 계정을 통해 아동의 개인정보를 수집하지 않습니다.</p>
+
+    <h2>6. 개인정보 보호 문의</h2>
+    <p>개인정보 처리와 관련한 문의나 요청은 아래 이메일로 연락해 주시면 신속히 안내하겠습니다.</p>
+    <ul>
+      <li>운영자: 짤딸마크</li>
+      <li>이메일: <a href="mailto:devconsole0121@gmail.com">devconsole0121@gmail.com</a></li>
+    </ul>
+
+    <footer>
+      Copyright &copy; 2026 짤딸마크. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
